@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>バグ修正テストページ</title>
+    <style>
+        body {
+            font-family: 'Hiragino Kaku Gothic Pro', sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #2980b9;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        .test-info {
+            background-color: #d1ecf1;
+            border: 1px solid #bee5eb;
+            border-radius: 4px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        .error-case {
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            border-radius: 4px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #f8f9fa;
+            font-weight: bold;
+            color: #555;
+        }
+        .test-case {
+            font-weight: bold;
+            color: #2196F3;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-info">
+        <h3>🧪 バグ修正テストページ</h3>
+        <p>修正されたバグをテストするためのページです。</p>
+        <h4>修正内容：</h4>
+        <ul>
+            <li>✅ 非同期処理のawait漏れを修正</li>
+            <li>✅ 必須項目チェックのロジックエラーを修正</li>
+            <li>✅ 所在地の必須チェック追加</li>
+            <li>✅ 正規表現パターンの改善</li>
+            <li>✅ 価格の単位変換（円→万円）を追加</li>
+            <li>✅ エラーメッセージの改善</li>
+        </ul>
+    </div>
+
+    <!-- テストケース1: 正常系（全項目あり） -->
+    <div class="container">
+        <div class="test-case">テストケース1: 正常系（全項目あり）</div>
+        <h1>テストマンション A棟</h1>
+
+        <table>
+            <tr>
+                <th>価格</th>
+                <td class="price-value">5,800万円</td>
+            </tr>
+            <tr>
+                <th>表面利回り</th>
+                <td class="yield-rate">8.5%</td>
+            </tr>
+            <tr>
+                <th>所在地</th>
+                <td class="location-address">東京都世田谷区</td>
+            </tr>
+            <tr>
+                <th>築年数</th>
+                <td class="building-age">築15年</td>
+            </tr>
+            <tr>
+                <th>構造</th>
+                <td class="building-structure">RC造</td>
+            </tr>
+            <tr>
+                <th>土地面積</th>
+                <td class="land-area">200.5㎡</td>
+            </tr>
+            <tr>
+                <th>建物面積</th>
+                <td class="building-area">450.3㎡</td>
+            </tr>
+            <tr>
+                <th>満室想定年収</th>
+                <td class="annual-income">493万円</td>
+            </tr>
+            <tr>
+                <th>交通</th>
+                <td class="nearest-station">東急田園都市線 三軒茶屋駅 徒歩7分</td>
+            </tr>
+        </table>
+
+        <p style="margin-top: 15px; color: #28a745;">
+            <strong>期待結果:</strong> ✅ 成功通知、全データがコピーされる
+        </p>
+    </div>
+
+    <!-- テストケース2: エラーケース（物件名なし） -->
+    <div class="container">
+        <div class="test-case">テストケース2: エラーケース（物件名なし）</div>
+        <div class="error-case">
+            <strong>⚠️ このセクションには物件名（h1タグ）がありません</strong>
+        </div>
+
+        <table>
+            <tr>
+                <th>価格</th>
+                <td>3,200万円</td>
+            </tr>
+            <tr>
+                <th>表面利回り</th>
+                <td>9.2%</td>
+            </tr>
+            <tr>
+                <th>所在地</th>
+                <td>神奈川県横浜市</td>
+            </tr>
+        </table>
+
+        <p style="margin-top: 15px; color: #dc3545;">
+            <strong>期待結果:</strong> ❌ エラー通知「物件名を取得できませんでした」
+        </p>
+    </div>
+
+    <!-- テストケース3: エラーケース（所在地なし） -->
+    <div class="container">
+        <div class="test-case">テストケース3: エラーケース（所在地なし）</div>
+        <h1>所在地なし物件</h1>
+        <div class="error-case">
+            <strong>⚠️ このセクションには所在地情報がありません</strong>
+        </div>
+
+        <table>
+            <tr>
+                <th>価格</th>
+                <td>4,500万円</td>
+            </tr>
+            <tr>
+                <th>表面利回り</th>
+                <td>7.8%</td>
+            </tr>
+            <tr>
+                <th>築年数</th>
+                <td>築10年</td>
+            </tr>
+        </table>
+
+        <p style="margin-top: 15px; color: #dc3545;">
+            <strong>期待結果:</strong> ❌ エラー通知「所在地を取得できませんでした」
+        </p>
+    </div>
+
+    <!-- テストケース4: 円単位の価格（万円変換テスト） -->
+    <div class="container">
+        <div class="test-case">テストケース4: 円単位の価格（万円変換テスト）</div>
+        <h1>円単位テスト物件</h1>
+
+        <table>
+            <tr>
+                <th>価格</th>
+                <td>58,000,000円</td>
+            </tr>
+            <tr>
+                <th>表面利回り</th>
+                <td>8.5%</td>
+            </tr>
+            <tr>
+                <th>所在地</th>
+                <td>東京都千代田区</td>
+            </tr>
+            <tr>
+                <th>満室想定年収</th>
+                <td>4,930,000円</td>
+            </tr>
+        </table>
+
+        <p style="margin-top: 15px; color: #28a745;">
+            <strong>期待結果:</strong> ✅ 価格「5800」（万円）、年収「493」（万円）に自動変換
+        </p>
+    </div>
+
+    <!-- テストケース5: 正規表現テスト（".5"で始まる数値） -->
+    <div class="container">
+        <div class="test-case">テストケース5: 正規表現パターンテスト</div>
+        <h1>正規表現テスト物件</h1>
+
+        <table>
+            <tr>
+                <th>価格</th>
+                <td>1,234.5万円</td>
+            </tr>
+            <tr>
+                <th>表面利回り</th>
+                <td>10.25%</td>
+            </tr>
+            <tr>
+                <th>所在地</th>
+                <td>大阪府大阪市</td>
+            </tr>
+            <tr>
+                <th>土地面積</th>
+                <td>123.45㎡</td>
+            </tr>
+            <tr>
+                <th>建物面積</th>
+                <td>0.5㎡</td>
+            </tr>
+        </table>
+
+        <p style="margin-top: 15px; color: #28a745;">
+            <strong>期待結果:</strong> ✅ 小数点を含む数値が正しく抽出される
+        </p>
+    </div>
+
+    <!-- テストケース6: 新築物件 -->
+    <div class="container">
+        <div class="test-case">テストケース6: 新築物件（築年数0テスト）</div>
+        <h1>新築テスト物件</h1>
+
+        <table>
+            <tr>
+                <th>価格</th>
+                <td>6,800万円</td>
+            </tr>
+            <tr>
+                <th>表面利回り</th>
+                <td>6.5%</td>
+            </tr>
+            <tr>
+                <th>所在地</th>
+                <td>埼玉県さいたま市</td>
+            </tr>
+            <tr>
+                <th>築年数</th>
+                <td>新築</td>
+            </tr>
+            <tr>
+                <th>構造</th>
+                <td>木造</td>
+            </tr>
+        </table>
+
+        <p style="margin-top: 15px; color: #28a745;">
+            <strong>期待結果:</strong> ✅ 築年数が「0」として抽出される
+        </p>
+    </div>
+
+    <div style="background-color: #fff3cd; border: 1px solid #ffc107; border-radius: 4px; padding: 15px; margin-top: 30px;">
+        <h3>📝 テスト手順</h3>
+        <ol>
+            <li>manifest.jsonに一時的に <code>"file:///*"</code> を host_permissions に追加</li>
+            <li>拡張機能をリロード</li>
+            <li>このページで各テストケースごとにスクロールして拡張機能アイコンをクリック</li>
+            <li>期待結果と実際の結果を比較</li>
+            <li>Excelに貼り付けてデータの正確性を確認</li>
+        </ol>
+
+        <h3>🔍 確認項目</h3>
+        <ul>
+            <li>✓ クリップボードコピーが完了してから成功通知が表示される（await修正）</li>
+            <li>✓ 必須項目が欠損している場合、適切なエラーが表示される</li>
+            <li>✓ 所在地が必須チェックされる</li>
+            <li>✓ 円単位の価格が万円に変換される</li>
+            <li>✓ 小数点を含む数値が正しく抽出される</li>
+        </ul>
+    </div>
+
+    <script>
+        console.log('[BugTestPage] Bug fix test page loaded');
+        console.log('[BugTestPage] Ready for testing modified code');
+    </script>
+</body>
+</html>

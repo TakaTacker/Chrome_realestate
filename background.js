@@ -12,7 +12,7 @@ chrome.action.onClicked.addListener(async (tab) => {
       await chrome.tabs.sendMessage(tab.id, { action: "extractData" });
     } catch (error) {
       console.error('[RakumachiCopy] Error sending message:', error);
-      showNotification("エラー", "ページの読み込みが完了していません。再度お試しください。");
+      showNotification("エラー", "情報の取得に失敗しました。ページを再読み込みしてから再度お試しください。");
       updateBadge("✗", "#F44336");
     }
   } else {

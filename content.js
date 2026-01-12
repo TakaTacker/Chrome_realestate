@@ -8,14 +8,17 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   console.log('[RakumachiCopy] Message received:', request);
 
   if (request.action === "extractData") {
-    try {
-      const data = extractPropertyData();
-      copyToClipboard(data);
-      notifySuccess();
-    } catch (error) {
-      console.error('[RakumachiCopy] Error:', error);
-      notifyError(error.message);
-    }
+    // 非同期処理を実行
+    (async () => {
+      try {
+        const data = extractPropertyData();
+        await copyToClipboard(data);
+        notifySuccess();
+      } catch (error) {
+        console.error('[RakumachiCopy] Error:', error);
+        notifyError(error.message);
+      }
+    })();
   }
 
   return true; // 非同期レスポンスを許可
@@ -36,7 +39,7 @@ function extractPropertyData() {
     'h1',
     '.property-name',
     '[class*="property"][class*="name"]'
-  ], '物件名が見つかりません');
+  ], '');
 
   // 価格の取得
   const priceText = getTextContent([
@@ -63,7 +66,7 @@ function extractPropertyData() {
     '[class*="location"]',
     'dt:contains("所在地") + dd',
     'th:contains("所在地") + td'
-  ], '所在地が見つかりません');
+  ], '');
 
   // 築年数の取得
   const ageText = getTextContent([
@@ -148,6 +151,9 @@ function extractPropertyData() {
   if (!yieldRate) {
     throw new Error("表面利回りを取得できませんでした");
   }
+  if (!location) {
+    throw new Error("所在地を取得できませんでした");
+  }
 
   // タブ区切り文字列生成
   const result = [
@@ -225,11 +231,21 @@ function findElementByText(selectorPattern) {
  */
 function parseNumber(text) {
   if (!text) return '';
-  // 数値部分を抽出（カンマ付き小数も対応）
-  const match = text.match(/[\d,]+\.?\d*/);
+  // 数値部分を抽出（カンマ付き小数も対応、先頭は必ず数字）
+  const match = text.match(/\d[\d,]*\.?\d*/);
   if (!match) return '';
-  // カンマと「万円」「円」などの単位を除去
-  return match[0].replace(/,/g, '').replace(/[万円]/g, '');
+  // カンマを除去
+  let number = match[0].replace(/,/g, '');
+
+  // 「円」単位の場合は万円に変換（要件: 単位は万円）
+  if (text.includes('円') && !text.includes('万')) {
+    number = (parseFloat(number) / 10000).toString();
+  } else {
+    // 「万円」「万」などの単位を除去
+    number = number.replace(/[万円]/g, '');
+  }
+
+  return number;
 }
 
 /**
@@ -262,8 +278,8 @@ function parseAge(text) {
  */
 function parseArea(text) {
   if (!text) return '';
-  // 数値部分を抽出（小数対応）
-  const match = text.match(/[\d,]+\.?\d*/);
+  // 数値部分を抽出（小数対応、先頭は必ず数字）
+  const match = text.match(/\d[\d,]*\.?\d*/);
   if (!match) return '';
   // カンマと単位（㎡、m2など）を除去
   return match[0].replace(/,/g, '');
