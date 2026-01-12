@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>楽待 物件詳細ページ テスト用</title>
+    <style>
+        body {
+            font-family: 'Hiragino Kaku Gothic Pro', 'ヒラギノ角ゴ Pro W3', Meiryo, メイリオ, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #2980b9;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        .property-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .info-row {
+            display: flex;
+            border-bottom: 1px solid #eee;
+            padding: 12px 0;
+        }
+        .info-label {
+            font-weight: bold;
+            color: #555;
+            width: 150px;
+            flex-shrink: 0;
+        }
+        .info-value {
+            color: #333;
+            flex-grow: 1;
+        }
+        .price {
+            font-size: 28px;
+            color: #e74c3c;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        .yield {
+            font-size: 24px;
+            color: #27ae60;
+            font-weight: bold;
+        }
+        .notice {
+            background-color: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 4px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .test-info {
+            background-color: #d1ecf1;
+            border: 1px solid #bee5eb;
+            border-radius: 4px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #f8f9fa;
+            font-weight: bold;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-info">
+        <h3>🧪 テストページ</h3>
+        <p>これは楽待物件情報コピー拡張機能のテスト用ページです。</p>
+        <ol>
+            <li>拡張機能のmanifest.jsonに <code>"file:///*"</code> を追加</li>
+            <li>拡張機能をリロード</li>
+            <li>このページで拡張機能アイコンをクリック</li>
+            <li>物件情報がクリップボードにコピーされます</li>
+        </ol>
+    </div>
+
+    <div class="container">
+        <!-- パターン1: h1タグによる物件名 -->
+        <h1 class="property-title">サンプル投資マンション【好立地・高利回り】</h1>
+
+        <!-- パターン2: 価格と利回りの表示 -->
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div class="price-value price">5,800万円</div>
+            <div class="yield-rate yield">表面利回り: 8.5%</div>
+        </div>
+
+        <div class="notice">
+            <strong>注目ポイント:</strong> 駅近・RC造・満室稼働中の収益物件です
+        </div>
+
+        <!-- パターン3: テーブル形式の物件情報 -->
+        <h2>物件概要</h2>
+        <table>
+            <tr>
+                <th>所在地</th>
+                <td class="location-address">東京都世田谷区三軒茶屋</td>
+            </tr>
+            <tr>
+                <th>交通</th>
+                <td class="nearest-station">東急田園都市線 三軒茶屋駅 徒歩7分</td>
+            </tr>
+            <tr>
+                <th>価格</th>
+                <td>5,800万円</td>
+            </tr>
+            <tr>
+                <th>表面利回り</th>
+                <td>8.5%</td>
+            </tr>
+            <tr>
+                <th>満室想定年収</th>
+                <td class="annual-income">493万円/年</td>
+            </tr>
+            <tr>
+                <th>築年数</th>
+                <td class="building-age">築15年</td>
+            </tr>
+            <tr>
+                <th>構造</th>
+                <td class="building-structure">RC造（鉄筋コンクリート）</td>
+            </tr>
+            <tr>
+                <th>土地面積</th>
+                <td class="land-area">200.5㎡</td>
+            </tr>
+            <tr>
+                <th>建物面積</th>
+                <td class="building-area">450.3㎡</td>
+            </tr>
+        </table>
+
+        <!-- パターン4: dl/dt/dd形式の情報 -->
+        <h2>詳細情報</h2>
+        <dl style="display: grid; grid-template-columns: 150px 1fr; gap: 10px; margin-top: 20px;">
+            <dt style="font-weight: bold; color: #555;">物件種別</dt>
+            <dd style="margin: 0;">一棟マンション</dd>
+
+            <dt style="font-weight: bold; color: #555;">総戸数</dt>
+            <dd style="margin: 0;">8戸</dd>
+
+            <dt style="font-weight: bold; color: #555;">現況</dt>
+            <dd style="margin: 0;">満室稼働中</dd>
+        </dl>
+
+        <div style="margin-top: 40px; padding: 20px; background-color: #f8f9fa; border-radius: 4px;">
+            <h3>期待される出力（TSV形式）</h3>
+            <pre style="background-color: white; padding: 15px; overflow-x: auto; border: 1px solid #ddd; border-radius: 4px;">サンプル投資マンション【好立地・高利回り】	5800	8.5	東京都世田谷区三軒茶屋	15	RC造（鉄筋コンクリート）	200.5	450.3	493	東急田園都市線 三軒茶屋駅 徒歩7分	7	[現在のURL]	[取得日時]</pre>
+
+            <p style="margin-top: 15px; color: #666;">
+                <strong>確認方法:</strong><br>
+                1. 拡張機能アイコンをクリック<br>
+                2. 成功通知を確認<br>
+                3. Excelまたはスプレッドシートを開く<br>
+                4. Ctrl+V（Mac: Cmd+V）で貼り付け<br>
+                5. 13列に分割されることを確認
+            </p>
+        </div>
+    </div>
+
+    <!-- パターン5: 新築物件のテスト用（築年数が「新築」の場合） -->
+    <div class="container" style="margin-top: 30px;">
+        <h1>新築アパート【駅徒歩3分】</h1>
+
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div class="price">3,200万円</div>
+            <div class="yield">表面利回り: 9.2%</div>
+        </div>
+
+        <table>
+            <tr>
+                <th>所在地</th>
+                <td>神奈川県横浜市港北区</td>
+            </tr>
+            <tr>
+                <th>交通</th>
+                <td>東急東横線 日吉駅 徒歩3分</td>
+            </tr>
+            <tr>
+                <th>築年数</th>
+                <td>新築</td>
+            </tr>
+            <tr>
+                <th>構造</th>
+                <td>木造</td>
+            </tr>
+            <tr>
+                <th>土地面積</th>
+                <td>120㎡</td>
+            </tr>
+            <tr>
+                <th>建物面積</th>
+                <td>180㎡</td>
+            </tr>
+            <tr>
+                <th>満室想定年収</th>
+                <td>294万円</td>
+            </tr>
+        </table>
+
+        <div style="margin-top: 20px; padding: 15px; background-color: #e7f3ff; border-left: 4px solid #2196F3;">
+            <strong>テストケース:</strong> 「新築」の場合、築年数は「0」として抽出されます
+        </div>
+    </div>
+
+    <script>
+        console.log('[TestPage] Test page loaded');
+        console.log('[TestPage] This page simulates rakumachi.jp property detail page structure');
+
+        // デバッグ用: 物件情報の表示
+        window.addEventListener('load', () => {
+            console.log('[TestPage] Page fully loaded');
+            console.log('[TestPage] Property name:', document.querySelector('h1')?.textContent);
+            console.log('[TestPage] Price:', document.querySelector('.price-value')?.textContent);
+        });
+    </script>
+</body>
+</html>

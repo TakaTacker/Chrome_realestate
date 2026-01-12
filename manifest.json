@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "楽待物件情報コピー",
+  "version": "1.0.0",
+  "description": "楽待の物件情報をワンクリックでExcel用にコピー",
+  "permissions": [
+    "activeTab",
+    "notifications"
+  ],
+  "host_permissions": [
+    "https://www.rakumachi.jp/*"
+  ],
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "物件情報をコピー"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.rakumachi.jp/*"],
+      "js": ["content.js"]
+    }
+  ]
+}
